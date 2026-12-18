@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Calendar, Clock, CreditCard, Eye, XCircle } from "lucide-react";
 
@@ -77,8 +76,23 @@ export default function CustomerAppointmentsPage() {
   }, []);
 
   React.useEffect(() => {
-    load();
-  }, [load]);
+    let ignore = false;
+    (async () => {
+      try {
+        const res = await api.get<{ ok: boolean; appointments: Appointment[] }>("/appointments/my");
+        if (!ignore) setAppointments(res.appointments || []);
+      } catch (e) {
+        if (!ignore) {
+          toast.add({ type: "error", title: "Failed to load appointments", description: e instanceof Error ? e.message : "Please try again." });
+        }
+      } finally {
+        if (!ignore) setLoading(false);
+      }
+    })();
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   // Handle Stripe return
   React.useEffect(() => {
@@ -87,7 +101,17 @@ export default function CustomerAppointmentsPage() {
     if (payment === "success" && sessionId) {
       (async () => {
         try {
-          await api.post("/payments/verify-payment", { sessionId });
+          // The webhook finalizes payment asynchronously and may land
+          // a few seconds after the redirect back. Poll the read-only
+          // verify endpoint briefly until the DB reports paid, then
+          // reload so the badge updates without a manual refresh.
+          for (let attempt = 0; attempt < 5; attempt++) {
+            const verification = await api.post<{ ok: boolean; paid?: boolean }>("/payments/verify-payment", { sessionId });
+            if (verification?.paid) break;
+            if (attempt < 4) {
+              await new Promise((resolve) => setTimeout(resolve, 2000));
+            }
+          }
           toast.add({
             type: "success",
             title: "Payment returned successfully",

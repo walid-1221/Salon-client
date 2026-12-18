@@ -1,8 +1,12 @@
 "use client";
 
+// TestimonialsClient Component
+// Renders a continuous scrolling marquee of customer reviews along with an overall rating summary card.
+
 import React from "react";
 import Marquee from "react-fast-marquee";
 
+// Type definition for a single review object received from the backend API
 type Review = {
   _id?: string;
   name?: string;
@@ -16,8 +20,10 @@ export default function TestimonialsClient({
 }: {
   reviews: Review[];
 }) {
+  // Limit the displayed reviews to a maximum of 10 to keep the marquee balanced
   const displayReviews = reviews ? reviews.slice(0, 10) : [];
 
+  // Fallback UI when there are no reviews available
   if (displayReviews.length === 0) {
     return (
       <p className="text-center text-gray-400 py-10">
@@ -28,7 +34,7 @@ export default function TestimonialsClient({
 
   return (
     <section className="w-full overflow-hidden bg-[#0a0a0a] py-6 md:py-8">
-      {/* Testimonials Marquee */}
+      {/* Testimonials Marquee Container */}
       <div className="w-full overflow-hidden">
         <Marquee
           direction="left"
@@ -45,7 +51,7 @@ export default function TestimonialsClient({
           }}
         >
 
-          {/* Rating Box */}
+          {/* Static Rating Summary Box */}
           <div
             className="
               mx-3
@@ -62,12 +68,14 @@ export default function TestimonialsClient({
               shadow-xl
             "
           >
+            {/* Rating Summary Heading */}
             <h3 className="text-white text-lg font-bold mb-4">
               Stylish Haircuts to
               <br />
               Premium Services
             </h3>
 
+            {/* Overall Rating Score */}
             <div className="text-white text-5xl font-black mb-3">
               4.9
               <span className="text-gray-500 text-2xl">
@@ -75,6 +83,7 @@ export default function TestimonialsClient({
               </span>
             </div>
 
+            {/* Static 5-star visual indicator */}
             <div className="flex gap-1 text-orange-500 mb-3">
               {[1, 2, 3, 4, 5].map((star) => (
                 <svg
@@ -89,12 +98,13 @@ export default function TestimonialsClient({
               ))}
             </div>
 
+            {/* Total Review Count Label */}
             <p className="text-gray-400 text-sm">
               400+ Reviews
             </p>
           </div>
 
-          {/* Customer Review Cards */}
+          {/* Dynamic Customer Review Cards */}
           {displayReviews.map((review, index) => (
             <div
               key={index}
@@ -116,7 +126,7 @@ export default function TestimonialsClient({
               "
             >
 
-              {/* Quote Icon */}
+              {/* Decorative Quote Icon */}
               <div className="mb-3 text-orange-500 opacity-80 group-hover:opacity-100 transition-opacity">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -129,7 +139,7 @@ export default function TestimonialsClient({
                 </svg>
               </div>
 
-              {/* Review Text */}
+              {/* Review Text Content with HTML Entity Quotes */}
               <p className="
                 text-gray-300
                 leading-relaxed
@@ -141,7 +151,7 @@ export default function TestimonialsClient({
                 &ldquo;{review.text}&rdquo;
               </p>
 
-              {/* Rating Stars */}
+              {/* Dynamic Star Rating based on numerical rating value */}
               <div className="flex items-center gap-1 text-orange-500 mb-4">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <svg
@@ -161,18 +171,20 @@ export default function TestimonialsClient({
                   </svg>
                 ))}
 
+                {/* Numerical Rating Display */}
                 <span className="text-white text-sm font-bold ml-2">
                   {Number(review.rating || 5).toFixed(1)}
                 </span>
               </div>
 
-              {/* Customer Information */}
+              {/* Customer Information Footer */}
               <div className="
                 flex items-center gap-3
                 pt-4
                 border-t border-white/10
               ">
 
+                {/* Avatar displaying the first letter of the customer's name */}
                 <div className="
                   w-10 h-10
                   rounded-full
@@ -186,6 +198,7 @@ export default function TestimonialsClient({
                   {review.name ? review.name.charAt(0) : 'U'}
                 </div>
 
+                {/* Customer Name and Country */}
                 <div>
                   <h4 className="font-bold text-white text-sm">
                     {review.name || 'Anonymous'}

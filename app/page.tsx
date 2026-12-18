@@ -1,6 +1,7 @@
 import { SalonHero } from "@/components/salon-hero";
 import { FeaturedServices, FeaturedServicesSkeleton } from "@/components/featured-services";
 import { ServiceCategories } from "@/components/service-categories";
+import { Testimonials } from "@/components/Testimonials";
 import { WhyChooseUs } from "@/components/why-choose-us";
 import type { Service } from "@/lib/types";
 import { Suspense } from "react";
@@ -63,6 +64,9 @@ export default function Home() {
       <SalonHero />
       <Suspense fallback={<FeaturedServicesSkeleton />}>
         <FeaturedServicesSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Testimonials />
       </Suspense>
       <WhyChooseUs />
     </>

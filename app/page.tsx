@@ -18,8 +18,9 @@ async function getActiveServices(): Promise<Service[]> {
   // Wait for a real request so this uncached backend fetch is excluded from prerendering.
   await connection();
   try {
-    const res = await fetch(`${BACKEND_URL}/services`, { cache: "no-store" });
-    if (!res.ok) {
+const res = await fetch(`${BACKEND_URL}/services`, {
+  cache: "no-store",
+});    if (!res.ok) {
       console.error("Home services fetch failed:", res.status);
       return [];
     }

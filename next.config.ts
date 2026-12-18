@@ -12,14 +12,6 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
-        source: "/api/payments/:path*",
-        destination: `${expressBackendUrl}/payments/:path*`,
-      },
-      {
-        source: "/api/admin/transactions/:path*",
-        destination: `${expressBackendUrl}/admin/transactions/:path*`,
-      },
-      {
         source: "/api/reviews",
         destination: `${expressBackendUrl}/reviews`,
       },

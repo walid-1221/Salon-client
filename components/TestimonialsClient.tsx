@@ -31,7 +31,7 @@ export default function TestimonialsClient({
       {/* Testimonials Marquee */}
       <div className="w-full overflow-hidden">
         <Marquee
-          direction="right"
+          direction="left"
           gradient={true}
           gradientColor="#0a0a0a"
           gradientWidth={80}

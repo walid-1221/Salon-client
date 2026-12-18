@@ -4,7 +4,8 @@ import { hashPassword, verifyPassword } from "better-auth/crypto";
 
 import { connectDb, getClient } from "./db.js";
 
-let authInstance;
+// Type-only placeholder until the auth phase replaces this copied module.
+let authInstance: unknown;
 
 function clientOrigin() {
   return process.env.CLIENT_ORIGIN || "http://localhost:3000";
@@ -23,7 +24,7 @@ function googleProvider() {
  * - at least one uppercase letter
  * - at least one lowercase letter
  */
-function assertStrongPassword(password) {
+function assertStrongPassword(password: string) {
   if (typeof password !== "string" || password.length < 6) {
     throw new APIError("BAD_REQUEST", {
       message: "Password must be at least 6 characters.",
@@ -37,7 +38,7 @@ function assertStrongPassword(password) {
 }
 
 export async function getAuth() {
-  if (authInstance) return authInstance;
+  if (authInstance) return authInstance as ReturnType<typeof betterAuth>;
 
   const db = await connectDb();
   const provider = googleProvider();
@@ -67,11 +68,12 @@ export async function getAuth() {
     },
     password: {
       // Better Auth calls hash() before sign-up and password reset.
-      hash: async (password) => {
+      hash: async (password: string) => {
         assertStrongPassword(password);
         return hashPassword(password);
       },
-      verify: async ({ hash, password }) => verifyPassword({ hash, password }),
+      verify: async ({ hash, password }: { hash: string; password: string }) =>
+        verifyPassword({ hash, password }),
     },
     ...(provider ? { socialProviders: provider } : {}),
     user: {
@@ -135,5 +137,5 @@ export async function getAuth() {
     },
   });
 
-  return authInstance;
+  return authInstance as ReturnType<typeof betterAuth>;
 }

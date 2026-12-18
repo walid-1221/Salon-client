@@ -1,5 +1,8 @@
 "use client"
 
+// SiteHeader Component
+// Role-aware, responsive navigation bar with desktop/mobile menus, auth links, and profile dropdown.
+
 import * as React from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
@@ -27,27 +30,32 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 
+// Public navigation links shown for all users
 const navItems = [
   { label: "Home", href: "/" },
   { label: "Browse Services", href: "/services" },
   { label: "Review Us", href: "/review" },
 ] as const
 
+// Reusable styling classes for dropdown surfaces and items
 const menuSurface =
   "w-auto min-w-52 rounded-md border border-white/10 bg-[#121110] p-1.5 text-white shadow-2xl shadow-black/60 ring-0"
 
 const menuItem =
   "rounded-sm px-2.5 py-2 text-[0.82rem] text-white/70 focus:bg-brand/15 focus:text-white data-highlighted:bg-brand/15 data-highlighted:text-white"
 
+// Returns the role-appropriate dashboard URL
 function dashboardHref(role?: string) {
   return role === "admin" ? "/admin/dashboard" : "/dashboard"
 }
 
+// Checks whether the current pathname matches or is nested under the given href
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/"
   return pathname === href || pathname.startsWith(href + "/")
 }
 
+// Desktop navigation links (includes Dashboard only when authenticated)
 function DesktopNav({ isAuthed, role, pathname }: { isAuthed: boolean; role?: string; pathname: string }) {
   const items = [
     ...navItems,
@@ -75,6 +83,7 @@ function DesktopNav({ isAuthed, role, pathname }: { isAuthed: boolean; role?: st
   )
 }
 
+// Sign In / Sign Up buttons shown to unauthenticated users
 function AuthLinks() {
   return (
     <>
@@ -100,20 +109,24 @@ function AuthLinks() {
   )
 }
 
+// Right-side account area: loading skeleton, auth links, or profile dropdown
 function AccountButtons() {
   const { data: session, isPending } = useSession()
   const router = useRouter()
 
+  // Show loading skeleton while session is resolving
   if (isPending) {
     return (
       <div className="h-9 w-[118px] animate-pulse rounded-sm bg-white/10 sm:h-10" />
     )
   }
 
+  // Show Sign In / Sign Up links if not authenticated
   if (!session) {
     return <AuthLinks />
   }
 
+  // Derive display name and initials for the avatar
   const name = session.user.name?.trim() || session.user.email
   const initials =
     name
@@ -124,6 +137,7 @@ function AccountButtons() {
   const role = (session.user as { role?: string }).role || "customer"
   const dashHref = dashboardHref(role)
 
+  // Sign out and redirect to home, then refresh to update navbar state
   async function handleSignOut() {
     await authClient.signOut()
     router.replace("/")
@@ -143,26 +157,36 @@ function AccountButtons() {
           <DropdownMenuLabel className="px-2.5 text-[0.65rem] font-semibold tracking-[0.18em] text-white/35 uppercase">
             Account
           </DropdownMenuLabel>
+          {/* User name and email summary */}
           <div className="px-2.5 pb-1.5">
             <p className="truncate text-sm font-medium text-white/90">{name}</p>
             <p className="truncate text-xs text-white/45">{session.user.email}</p>
           </div>
           <DropdownMenuSeparator className="bg-white/10" />
+          
+          {/* Role-based Dashboard link */}
           <DropdownMenuItem render={<Link href={dashHref} />} className={cn(menuItem, "cursor-pointer")}>
             <LayoutDashboard className="size-3.5" />
             Dashboard
           </DropdownMenuItem>
+          
+          {/* Profile link */}
           <DropdownMenuItem render={<Link href="/dashboard/profile" />} className={cn(menuItem, "cursor-pointer")}>
             <User className="size-3.5" />
             Profile
           </DropdownMenuItem>
+          
+          {/* Admin Dashboard link shown only to admin users */}
           {role === "admin" && (
             <DropdownMenuItem render={<Link href="/admin/dashboard" />} className={cn(menuItem, "cursor-pointer")}>
               <Shield className="size-3.5" />
               Admin Dashboard
             </DropdownMenuItem>
           )}
+          
           <DropdownMenuSeparator className="bg-white/10" />
+          
+          {/* Logout action */}
           <DropdownMenuItem onClick={handleSignOut} className={cn(menuItem, "cursor-pointer text-red-300 focus:text-red-200 data-highlighted:text-red-200")}>
             <LogOut className="size-3.5" />
             Logout
@@ -173,6 +197,7 @@ function AccountButtons() {
   )
 }
 
+// Mobile slide-out navigation menu using Sheet
 function MobileMenu({ isAuthed, role, pathname }: { isAuthed: boolean; role?: string; pathname: string }) {
   const items = [
     ...navItems,
@@ -202,6 +227,7 @@ function MobileMenu({ isAuthed, role, pathname }: { isAuthed: boolean; role?: st
           <Logo />
         </SheetHeader>
         <nav aria-label="Mobile navigation" className="flex flex-col gap-1 px-3">
+          {/* Primary navigation links */}
           {items.map((item) => {
             const active = isActive(pathname, item.href)
             return (
@@ -221,6 +247,7 @@ function MobileMenu({ isAuthed, role, pathname }: { isAuthed: boolean; role?: st
               </SheetClose>
             )
           })}
+          {/* Auth links inside mobile menu for unauthenticated users */}
           {!isAuthed && (
             <>
               <SheetClose
@@ -246,6 +273,7 @@ function MobileMenu({ isAuthed, role, pathname }: { isAuthed: boolean; role?: st
             </>
           )}
         </nav>
+        {/* Mobile menu footer: opening hours and booking CTA */}
         <div className="mt-auto border-t border-white/10 p-4">
           <p className="mb-3 text-xs tracking-[0.18em] text-white/35 uppercase">
             Mon - Sun · 9:30 AM - 9:30 PM
@@ -270,6 +298,7 @@ function MobileMenu({ isAuthed, role, pathname }: { isAuthed: boolean; role?: st
   )
 }
 
+// Main exported sticky header component
 export function SiteHeader() {
   const { data: session } = useSession()
   const pathname = usePathname() || "/"
@@ -281,11 +310,17 @@ export function SiteHeader() {
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/25 to-transparent" />
       <div className="relative mx-auto flex h-20 w-full max-w-[1440px] items-center px-5 sm:px-8 lg:px-10">
         <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3">
+          
+          {/* Left section: Mobile and Desktop navigation */}
           <div className="flex items-center">
             <MobileMenu isAuthed={isAuthed} role={role} pathname={pathname} />
             <DesktopNav isAuthed={isAuthed} role={role} pathname={pathname} />
           </div>
+          
+          {/* Center section: Brand Logo */}
           <Logo />
+          
+          {/* Right section: Auth links / Profile dropdown */}
           <div className="flex items-center justify-end gap-1.5 sm:gap-2">
             <AccountButtons />
           </div>

@@ -73,7 +73,7 @@ export function WhyChooseUs() {
               // Individual Feature Card
               <div
                 key={feature.title}
-                className="group rounded-xl border border-white/10 bg-white/[0.03] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/50 hover:bg-white/[0.05]"
+                className="group rounded-xl border border-white/10 bg-white/3 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/50 hover:bg-white5"
               >
                 {/* Feature Icon */}
                 <span className="inline-flex size-12 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20 transition-colors group-hover:bg-brand group-hover:text-white">

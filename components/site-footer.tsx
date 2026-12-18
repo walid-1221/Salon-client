@@ -128,7 +128,7 @@ export function SiteFooter() {
         className="pointer-events-none absolute top-1/3 -right-24 size-72 rounded-full bg-brand/15 blur-[110px]"
       />
 
-      <div className="relative mx-auto w-full max-w-[1400px] px-5 pt-16 pb-8 sm:px-8 lg:px-10">
+      <div className="relative mx-auto w-full max-w-360 px-5 pt-16 pb-8 sm:px-8 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-[1.5fr_0.8fr_0.8fr_1.1fr] lg:gap-12">
           <div className="max-w-sm">
             <Logo />
@@ -156,7 +156,7 @@ export function SiteFooter() {
             <h3 className="font-heading text-xl font-semibold text-white">
               Our Location
             </h3>
-            <p className="mt-5 max-w-[15rem] text-sm leading-relaxed text-white/55">
+            <p className="mt-5 max-w-60 text-sm leading-relaxed text-white/55">
               123 Madison Street, New York, NY 10016, United States
             </p>
 

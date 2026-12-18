@@ -55,10 +55,10 @@ export default function TestimonialsClient({
           <div
             className="
               mx-3
-              w-[280px] md:w-[300px]
-              min-h-[230px]
+              w-70 md:w-75
+              min-h-57.5
               box-border
-              bg-gradient-to-br from-[#1a1a1a] to-[#111111]
+              bg-linear-to-r from-[#1a1a1a] to-[#111111]
               border border-white/10
               rounded-[18px]
               p-5 md:p-6
@@ -110,8 +110,8 @@ export default function TestimonialsClient({
               key={index}
               className="
                 mx-3
-                w-[320px] md:w-[420px]
-                min-h-[230px]
+                w-[320px] md:w-105
+                min-h-57.5
                 box-border
                 bg-[#151515]
                 border border-white/10
@@ -143,7 +143,7 @@ export default function TestimonialsClient({
               <p className="
                 text-gray-300
                 leading-relaxed
-                flex-grow
+                grow
                 mb-5
                 text-sm md:text-[15px]
                 line-clamp-4

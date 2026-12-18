@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Image from "next/image"
-import { ArrowUpRight, Clock, Phone } from "lucide-react"
+import { ArrowUpRight, Clock, Link, Phone } from "lucide-react"
 import { cn } from "cn"
 
 import { buttonVariants } from "@/components/ui/button"
@@ -130,30 +130,31 @@ export function SalonHero() {
         sizes="100vw"
         className="object-cover object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-black/20" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/50" />
+      <div className="absolute inset-0 bg-linear-to-r from-black/90 via-black/55 to-black/20" />
+      <div className="absolute inset-0 bg-linear-to-r from-black/85 via-black/10 to-black/50" />
 
       <SiteHeader />
 
-      <div className="relative z-10 mx-auto flex min-h-svh w-full max-w-[1440px] flex-col px-5 pt-28 pb-8 sm:px-8 lg:px-10 lg:pt-32">
+      <div className="relative z-10 mx-auto flex min-h-svh w-full max-w-360 flex-col px-5 pt-28 pb-8 sm:px-8 lg:px-10 lg:pt-32">
         <div className="flex flex-1 items-center py-10 lg:py-16">
-          <div className="max-w-[46rem]">
+          <div className="max-w-184">
             <p className="inline-block border-b-2 border-brand pb-1 text-base font-semibold tracking-wide text-white sm:text-lg">
               Crafted with Perfection
             </p>
             <h1 className="mt-6 text-balance font-heading text-[clamp(2.9rem,6.2vw,5.4rem)] leading-[0.95] font-semibold tracking-tight text-white">
               An Exclusive Salon Experience for the Modern You
             </h1>
-            <a
-              href="/services"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "mt-9 h-12 rounded-sm bg-brand px-6 text-sm font-semibold tracking-wide text-white shadow-lg shadow-black/40 hover:bg-brand-hover"
-              )}
-            >
-              Explore Services
-              <ArrowUpRight className="size-4" />
-            </a>
+            {/* Hero CTA Button: navigates to /services using Next.js Link for client-side routing */}
+<Link
+  href="/services"
+  className={cn(
+    buttonVariants({ size: "lg" }),
+    "mt-9 h-12 rounded-sm bg-brand px-6 text-sm font-semibold tracking-wide text-white shadow-lg shadow-black/40 hover:bg-brand-hover"
+  )}
+>
+  Explore Services
+    <ArrowUpRight className="size-4" />
+</Link>
           </div>
         </div>
 
@@ -186,7 +187,7 @@ export function SalonHero() {
             ))}
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:max-w-[660px]">
+          <div className="grid gap-4 sm:grid-cols-2 lg:max-w-165">
             <InfoCard icon={Clock} title="Opening Hours">
               <InfoRow label="MON - FRI" value="9:30 AM - 7:30 PM" />
               <InfoRow label="SAT - SUN" value="7:30 AM - 9:30 PM" />

@@ -117,7 +117,7 @@ function AccountButtons() {
   // Show loading skeleton while session is resolving
   if (isPending) {
     return (
-      <div className="h-9 w-[118px] animate-pulse rounded-sm bg-white/10 sm:h-10" />
+      <div className="h-9 w-29.5 animate-pulse rounded-sm bg-white/10 sm:h-10" />
     )
   }
 
@@ -307,8 +307,8 @@ export function SiteHeader() {
 
   return (
     <header className="sticky inset-x-0 top-0 z-40 border-b border-white/5 bg-[#0a0a0a]/90 backdrop-blur-md">
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/25 to-transparent" />
-      <div className="relative mx-auto flex h-20 w-full max-w-[1440px] items-center px-5 sm:px-8 lg:px-10">
+      <div className="absolute inset-0 bg-linear-to-r  from-black/70 via-black/25 to-transparent" />
+      <div className="relative mx-auto flex h-20 w-full max-w-360 items-center px-5 sm:px-8 lg:px-10">
         <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3">
           
           {/* Left section: Mobile and Desktop navigation */}

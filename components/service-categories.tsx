@@ -86,7 +86,7 @@ export function ServiceCategories({ categories }: { categories: string[] }) {
               <Link
                 key={category}
                 href={`/services?category=${encodeURIComponent(category)}`}
-                className="group flex flex-col items-start rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/50 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+                className="group flex flex-col items-start rounded-xl border border-white/10 bg-white/3 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/50 hover:bg-white/6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
               >
                 {/* Category Icon Badge */}
                 <span className="inline-flex size-10 items-center justify-center rounded-lg bg-brand/10 text-brand ring-1 ring-brand/20 transition-colors group-hover:bg-brand group-hover:text-white">

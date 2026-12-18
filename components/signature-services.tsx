@@ -37,7 +37,7 @@ export function SignatureServices() {
       aria-labelledby="signature-services-title"
       className="scroll-mt-24 bg-[#0a0a0a] py-16 text-white sm:py-20 lg:py-24"
     >
-      <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-350 px-5 sm:px-8 lg:px-10">
 
         {/* Section Header: Title on left, description on right */}
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
@@ -80,11 +80,11 @@ export function SignatureServices() {
             // Individual Service Card with hover ring effect
             <article
               key={service.title}
-              className="group relative overflow-hidden rounded-[2px] ring-1 ring-white/10 transition-all duration-300 hover:ring-2 hover:ring-orange-500/70"
+              className="group relative overflow-hidden rounded-xs ring-1 ring-white/10 transition-all duration-300 hover:ring-2 hover:ring-orange-500/70"
             >
 
               {/* Image Container with vertical aspect ratio */}
-              <div className="relative aspect-[5/9] overflow-hidden bg-[#151515]">
+              <div className="relative aspect-5/9 overflow-hidden bg-[#151515]">
 
                 <Image
                   src={service.image}
@@ -95,7 +95,7 @@ export function SignatureServices() {
                 />
 
                 {/* Dark Gradient Overlay for text readability */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/20 transition-colors duration-300 group-hover:from-black/70" />
+                <div className="absolute inset-0 bg-linear-to-r from-black/85 via-black/15 to-black/20 transition-colors duration-300 group-hover:from-black/70" />
 
                 {/* Service Title Overlay at the bottom */}
                 <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">

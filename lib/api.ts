@@ -1,4 +1,8 @@
-﻿const BASE_URL = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000";
+﻿// Same-origin Next.js API base. Migrated endpoints are served by
+// Route Handlers under app/api/*; not-yet-migrated groups are proxied
+// to the Express backend by temporary rewrites in next.config.ts
+// (removed per-path as each phase lands). Auth is already same-origin.
+const BASE_URL = "/api";
 
 type ApiOptions = RequestInit & { json?: unknown };
 

@@ -6,7 +6,7 @@ import { ArrowLeft, Star } from "lucide-react";
 
 import { toast } from "@/components/ui/toast";
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000";
+const BACKEND_URL = "/api";
 
 export default function ReviewPage() {
   const [formData, setFormData] = React.useState({

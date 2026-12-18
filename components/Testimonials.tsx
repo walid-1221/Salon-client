@@ -9,8 +9,7 @@ type Review = {
   rating: number;
 };
 
-const BACKEND_URL =
-  process.env.BACKEND_URL || process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000";
+const BACKEND_URL = process.env.BACKEND_URL || "http://localhost:3000/api";
 
 export async function Testimonials() {
   let reviews: Review[] = [];

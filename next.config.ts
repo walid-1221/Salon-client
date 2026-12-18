@@ -12,32 +12,12 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
-        source: "/api/appointments/:path*",
-        destination: `${expressBackendUrl}/appointments/:path*`,
-      },
-      {
         source: "/api/payments/:path*",
         destination: `${expressBackendUrl}/payments/:path*`,
       },
       {
-        source: "/api/users/:path*",
-        destination: `${expressBackendUrl}/users/:path*`,
-      },
-      {
-        source: "/api/admin/stats",
-        destination: `${expressBackendUrl}/admin/stats`,
-      },
-      {
-        source: "/api/admin/appointments/:path*",
-        destination: `${expressBackendUrl}/admin/appointments/:path*`,
-      },
-      {
         source: "/api/admin/transactions/:path*",
         destination: `${expressBackendUrl}/admin/transactions/:path*`,
-      },
-      {
-        source: "/api/admin/users/:path*",
-        destination: `${expressBackendUrl}/admin/users/:path*`,
       },
       {
         source: "/api/reviews",

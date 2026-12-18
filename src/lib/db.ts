@@ -159,6 +159,21 @@ async function ensureIndexes(database: Db): Promise<void> {
         { customerId: 1, appointmentDate: 1, timeSlot: 1 },
         { name: "appointment_slot_idx" }
       ),
+    // Race protection for booking creation: at most one ACTIVE
+    // (pending/confirmed) appointment per customer/date/time slot.
+    // Cancelled appointments are excluded so a slot can be rebooked.
+    database
+      .collection(COLLECTIONS.appointments)
+      .createIndex(
+        { customerId: 1, appointmentDate: 1, timeSlot: 1 },
+        {
+          unique: true,
+          partialFilterExpression: {
+            status: { $in: ["pending", "confirmed"] },
+          },
+          name: "appointment_active_slot_uidx",
+        }
+      ),
     database
       .collection(COLLECTIONS.appointments)
       .createIndex(

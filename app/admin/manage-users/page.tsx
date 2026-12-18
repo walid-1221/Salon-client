@@ -37,12 +37,31 @@ export default function ManageUsersPage() {
     }
   }, []);
 
-  React.useEffect(() => { load(); }, [load]);
+  React.useEffect(() => {
+    let ignore = false;
+    (async () => {
+      try {
+        const res = await api.get<{ ok: boolean; users: User[] }>("/admin/users");
+        if (!ignore) setUsers(res.users || []);
+      } catch (e) {
+        if (!ignore) {
+          toast.add({ type: "error", title: "Failed to load users", description: e instanceof Error ? e.message : "Please try again." });
+        }
+      } finally {
+        if (!ignore) setLoading(false);
+      }
+    })();
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
-  async function toggleBlock(id: string) {
+  async function toggleBlock(id: string, blocked: boolean) {
     setBusyId(id);
     try {
-      const res = await api.patch<{ ok: boolean; isBlocked: boolean }>(`/admin/users/${id}/block`);
+      const res = await api.patch<{ ok: boolean; isBlocked: boolean }>(
+        `/admin/users/${id}/${blocked ? "unblock" : "block"}`
+      );
       toast.add({ type: "success", title: res.isBlocked ? "User blocked" : "User unblocked" });
       await load();
     } catch (e) {
@@ -106,7 +125,7 @@ export default function ManageUsersPage() {
                               size="sm"
                               variant="outline"
                               disabled={busyId === u._id}
-                              onClick={() => toggleBlock(u._id)}
+                              onClick={() => toggleBlock(u._id, blocked)}
                               className={blocked ? "border-emerald-500/30 bg-transparent text-emerald-300 hover:bg-emerald-500/10" : "border-red-500/30 bg-transparent text-red-300 hover:bg-red-500/10"}
                             >
                               {busyId === u._id ? <Loader2 className="size-4 animate-spin" /> : blocked ? <CheckCircle2 className="size-4" /> : <Ban className="size-4" />}
